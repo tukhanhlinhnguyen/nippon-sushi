@@ -6,6 +6,7 @@ import logoFootImage from '../assets/images/logo.png';
 import favicon from "../assets/images/logo.png";
 const { title } = Astro.props;
 const instaURL = "https://www.instagram.com/lenipponsushis_aubagne/"
+const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
 ---
 
 <!doctype html>
@@ -141,7 +142,7 @@ const instaURL = "https://www.instagram.com/lenipponsushis_aubagne/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Nippon Sushi"
-              class="inline-flex items-center gap-3 mt-6 px-5 py-3 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:border-[#cf2929] hover:bg-[#cf2929]/10 transition-all duration-300"
+              class="inline-flex w-64 items-center gap-3 mt-6 px-5 py-3 rounded-lg border border-slate-700 text-slate-300 hover:text-white hover:border-[#cf2929] hover:bg-[#cf2929]/10 transition-all duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -159,6 +160,18 @@ const instaURL = "https://www.instagram.com/lenipponsushis_aubagne/"
               <span class="text-sm font-semibold">
                 Suivez-nous sur Instagram
               </span>
+            </a>
+
+            <a
+              id="review"
+              href={googleReviewURL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Donner un avis sur Google"
+              class="inline-flex w-64 items-center gap-3 mt-3 px-5 py-3 rounded-lg bg-white text-slate-800 hover:bg-slate-100 transition-colors duration-300"
+            >
+              <span class="font-bold text-xl text-[#4285f4]" aria-hidden="true">G</span>
+              <span class="text-sm font-semibold">Donner un avis</span>
             </a>
           </div>
 
