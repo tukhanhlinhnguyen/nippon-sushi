@@ -1,0 +1,377 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const gameConfig = {
+  currency: 'EUR',
+  probabilityUnit: 'percent',
+  totalProbability: 100,
+  prizes: [
+    { name: 'Buffet offert', probability: 1 },
+    { name: 'Buffet à -50 % prochaine visite', probability: 3 },
+    { name: 'Café / thé gourmand offert', probability: 4 },
+    { name: '10 € de réduction prochaine visite', probability: 4 },
+    { name: 'Jus de fruit offert', probability: 8 },
+    { name: 'Dessert au choix offert', probability: 8 },
+    { name: 'Apéritif offert', probability: 10 },
+    { name: '2 mochis offerts', probability: 10 },
+    { name: '5 € de réduction prochaine visite', probability: 10 },
+    { name: 'Soft 33cl offert', probability: 12 },
+    { name: 'Café offert', probability: 15 },
+    { name: 'Thé offert', probability: 15 }
+  ],
+};
+
+const colors = [
+  '#cf2929',
+  '#f0b84a',
+  '#315b55',
+  '#e26a3d',
+  '#47728b',
+  '#d79d9a',
+  '#8a6b9b',
+  '#b37b32',
+  '#41665a',
+  '#a84138',
+  '#e4c078',
+  '#566d91',
+];
+
+const totalProbability = gameConfig.prizes.reduce(
+  (total, prize) => total + prize.probability,
+  0,
+);
+
+if (totalProbability !== gameConfig.totalProbability) {
+  throw new Error(`Prize probabilities total ${totalProbability}, expected ${gameConfig.totalProbability}.`);
+}
+
+let cumulativeProbability = 0;
+const prizeSegments = gameConfig.prizes.map((prize, index) => {
+  const startAngle = cumulativeProbability * 3.6;
+  cumulativeProbability += prize.probability;
+
+  return {
+    ...prize,
+    color: colors[index],
+    startAngle,
+    endAngle: cumulativeProbability * 3.6,
+  };
+});
+
+const wheelGradient = prizeSegments
+  .map(({ color, startAngle, endAngle }) => `${color} ${startAngle}deg ${endAngle}deg`)
+  .join(', ');
+---
+
+<Layout title="La roue des cadeaux - Nippon Sushi Aubagne" hideReviewButton={true}>
+  <section class="relative overflow-hidden bg-[#1F2030] px-5 pb-20 pt-32 text-white">
+    <div class="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#cf2929]/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-6xl">
+      <header class="mx-auto mb-12 max-w-3xl text-center">
+        <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-[#e6b45e]">
+          Le Nippon Sushi · Aubagne
+        </p>
+        <h1 class="font-serif text-4xl font-normal leading-tight sm:text-5xl md:text-6xl">
+          🎁 À VOUS DE JOUER !
+        </h1>
+        <p class="mx-auto mt-5 max-w-2xl text-lg font-semibold leading-7 text-slate-200 sm:text-xl">
+          Envie de tenter votre chance ?
+        </p>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+          Faites tourner notre roue et découvrez votre cadeau !
+        </p>
+        <p class="mx-auto mt-2 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
+          Café offert, boisson, mochis, dessert, réductions et peut-être même un buffet offert !
+        </p>
+        <p class="mx-auto mt-4 max-w-2xl font-semibold text-[#e6b45e]">
+          Chaque participation vous réserve une surprise.
+        </p>
+      </header>
+
+      <div
+        data-roulette-game
+        data-prizes={JSON.stringify(prizeSegments)}
+        data-total-probability={gameConfig.totalProbability}
+        data-probability-unit={gameConfig.probabilityUnit}
+        data-currency={gameConfig.currency}
+        class="grid items-start gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(360px,1.05fr)]"
+      >
+        <div class="flex flex-col items-center rounded-2xl border border-slate-700 bg-[#151623]/80 px-5 py-8 shadow-2xl sm:px-8">
+          <div class="relative w-full max-w-[340px]">
+            <div
+              class="absolute -top-3 left-1/2 z-10 h-0 w-0 -translate-x-1/2 border-x-[14px] border-t-[24px] border-x-transparent border-t-[#f4d18a] drop-shadow-lg"
+              aria-hidden="true"
+            ></div>
+            <div
+              id="roulette-wheel"
+              role="img"
+              aria-label="Roue de jeu composée des lots listés à côté"
+              class="roulette-wheel relative grid aspect-square w-full place-items-center rounded-full border-[10px] border-[#f4d18a] shadow-[0_0_35px_rgba(0,0,0,0.4)]"
+              style={`--wheel-segments: conic-gradient(${wheelGradient});`}
+            >
+              <div class="grid aspect-square w-[31%] place-items-center rounded-full border-4 border-[#f4d18a] bg-[#1F2030] text-center shadow-inner">
+                <span class="font-serif text-sm font-bold leading-tight tracking-wide text-[#f4d18a] sm:text-base">
+                  NIPPON<br />CADEAUX
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="spin-button"
+            type="button"
+            class="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-[#cf2929] px-8 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d18a] disabled:cursor-wait disabled:opacity-70"
+          >
+            <svg
+              id="spin-indicator"
+              class="mr-2 hidden h-4 w-4 animate-spin"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M12 2a10 10 0 0 1 10 10"></path>
+            </svg>
+            <span id="spin-button-label">🎡 FAIRE TOURNER LA ROUE</span>
+          </button>
+
+          <p
+            id="spin-status"
+            class="mt-5 min-h-12 max-w-md text-center text-sm leading-6 text-slate-300"
+            role="status"
+            aria-live="polite"
+          >
+            Appuyez sur le bouton pour tenter votre chance.
+          </p>
+          <p class="mt-2 text-center text-xs text-slate-500">
+            Présentez votre résultat à l'équipe du restaurant.
+          </p>
+        </div>
+
+        <aside class="rounded-2xl border border-slate-700 bg-[#151623]/80 p-5 shadow-2xl sm:p-7">
+          <div class="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <p class="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-[#cf2929]">
+                12 lots à découvrir
+              </p>
+              <h2 class="font-serif text-3xl text-white">Les cadeaux</h2>
+            </div>
+            <p class="text-right text-xs text-slate-500">
+              Chances de gain<br />par tour
+            </p>
+          </div>
+
+          <ul class="space-y-1">
+            {prizeSegments.map((prize) => (
+              <li class="flex items-center gap-3 rounded-lg px-2 py-2 text-sm text-slate-200 even:bg-white/[0.03]">
+                <span
+                  class="h-3 w-3 shrink-0 rounded-full ring-2 ring-white/10"
+                  style={`background-color: ${prize.color}`}
+                  aria-hidden="true"
+                ></span>
+                <span class="min-w-0 flex-1 leading-5">{prize.name}</span>
+                <span class="shrink-0 font-semibold tabular-nums text-[#e6b45e]">
+                  {prize.probability} %
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-5 border-t border-slate-700 pt-4 text-xs leading-5 text-slate-500">
+            Les réductions sont exprimées en euros ({gameConfig.currency}). Les probabilités affichées s'appliquent à chaque tour.
+          </p>
+        </aside>
+      </div>
+
+      <dialog
+        id="result-dialog"
+        aria-labelledby="result-dialog-title"
+        aria-describedby="dialog-prize"
+        class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#f4d18a] bg-[#151623] p-0 text-white shadow-2xl"
+      >
+        <div class="p-7 text-center sm:p-9">
+          <p class="text-4xl" aria-hidden="true">🎉</p>
+          <h2 id="result-dialog-title" class="mt-3 font-serif text-3xl text-[#f4d18a]">
+            Votre cadeau !
+          </h2>
+          <p id="dialog-prize" class="mt-4 text-xl font-semibold text-white"></p>
+          <button
+            id="close-result-dialog"
+            type="button"
+            class="mt-7 rounded-full bg-[#cf2929] px-7 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d18a]"
+          >
+            Continuer
+          </button>
+        </div>
+      </dialog>
+
+      <div class="mx-auto mt-10 max-w-3xl text-center">
+        <p class="font-serif text-2xl text-[#e6b45e]">Bonne chance à tous ! ❤️</p>
+        <p class="mt-2 text-sm italic leading-6 text-slate-400">
+          Merci de votre confiance et à très bientôt chez Nippon Sushi Aubagne !
+        </p>
+      </div>
+
+      <section class="mx-auto mt-14 max-w-3xl rounded-2xl border border-slate-700 bg-[#151623]/80 p-6 sm:p-8">
+        <h2 class="mb-5 font-serif text-2xl text-white sm:text-3xl">
+          CONDITIONS DE PARTICIPATION
+        </h2>
+        <ul class="list-disc space-y-3 pl-5 text-sm leading-6 text-slate-300">
+          <li>Jeu réservé aux clients de Nippon Sushi Aubagne.</li>
+          <li>Une participation par client et par visite.</li>
+          <li>Un seul cadeau attribué par participation.</li>
+          <li>Les cadeaux et réductions sont soumis aux conditions indiquées par le restaurant.</li>
+          <li>Les cadeaux ne sont ni échangeables ni remboursables.</li>
+          <li>La participation au jeu est indépendante du dépôt d'un avis Google.</li>
+          <li>Aucun avis positif ou nombre d'étoiles particulier n'est exigé.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .roulette-wheel {
+    background: var(--wheel-segments);
+  }
+
+  .roulette-wheel.spinning {
+    animation:
+      wheel-spin 14s cubic-bezier(0.12, 0.72, 0.15, 1) forwards,
+      wheel-glow 0.8s ease-in-out infinite alternate;
+  }
+
+  #result-dialog::backdrop {
+    background: rgb(0 0 0 / 75%);
+    backdrop-filter: blur(4px);
+  }
+
+  @keyframes wheel-spin {
+    from {
+      transform: rotate(var(--spin-start));
+    }
+
+    to {
+      transform: rotate(var(--spin-end));
+    }
+  }
+
+  @keyframes wheel-glow {
+    from {
+      filter: drop-shadow(0 0 8px rgb(244 209 138 / 25%));
+    }
+
+    to {
+      filter: drop-shadow(0 0 22px rgb(244 209 138 / 70%));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roulette-wheel.spinning {
+      animation: wheel-spin 5s cubic-bezier(0.12, 0.72, 0.15, 1) forwards;
+    }
+  }
+</style>
+
+<script>
+  type PrizeSegment = {
+    name: string;
+    probability: number;
+    startAngle: number;
+    endAngle: number;
+  };
+
+  const game = document.querySelector<HTMLElement>('[data-roulette-game]');
+  const wheel = document.querySelector<HTMLElement>('#roulette-wheel');
+  const spinButton = document.querySelector<HTMLButtonElement>('#spin-button');
+  const spinButtonLabel = document.querySelector<HTMLElement>('#spin-button-label');
+  const spinIndicator = document.querySelector<SVGElement>('#spin-indicator');
+  const spinStatus = document.querySelector<HTMLElement>('#spin-status');
+  const resultDialog = document.querySelector<HTMLDialogElement>('#result-dialog');
+  const dialogPrize = document.querySelector<HTMLElement>('#dialog-prize');
+  const closeResultDialog = document.querySelector<HTMLButtonElement>('#close-result-dialog');
+  const prizeData = game?.dataset.prizes;
+
+  if (
+    !game ||
+    !wheel ||
+    !spinButton ||
+    !spinButtonLabel ||
+    !spinIndicator ||
+    !spinStatus ||
+    !resultDialog ||
+    !dialogPrize ||
+    !closeResultDialog ||
+    !prizeData
+  ) {
+    throw new Error('The roulette game could not be initialized.');
+  }
+
+  const prizes: PrizeSegment[] = JSON.parse(prizeData);
+  const totalProbability = Number(game.dataset.totalProbability);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rotation = 0;
+  let isSpinning = false;
+  let selectedPrize: PrizeSegment | undefined;
+
+  closeResultDialog.addEventListener('click', () => resultDialog.close());
+
+  spinButton.addEventListener('click', () => {
+    if (isSpinning) return;
+
+    const draw = Math.random() * totalProbability;
+    let accumulatedProbability = 0;
+    let winningPrize: PrizeSegment | undefined;
+
+    for (const prize of prizes) {
+      accumulatedProbability += prize.probability;
+      if (draw < accumulatedProbability) {
+        winningPrize = prize;
+        break;
+      }
+    }
+
+    if (!winningPrize) {
+      throw new Error('No prize matched the roulette draw.');
+    }
+
+    selectedPrize = winningPrize;
+    const prizeCenter = (winningPrize.startAngle + winningPrize.endAngle) / 2;
+    const desiredStop = (360 - prizeCenter) % 360;
+    const currentStop = rotation % 360;
+    const extraRotation = (desiredStop - currentStop + 360) % 360;
+
+    isSpinning = true;
+    spinButton.disabled = true;
+    spinButtonLabel.textContent = 'La roue tourne…';
+    spinIndicator.classList.remove('hidden');
+    spinStatus.textContent = 'La roue tourne...';
+    const startRotation = rotation;
+    rotation += 360 * (prefersReducedMotion ? 1 : 8) + extraRotation;
+    wheel.style.setProperty('--spin-start', `${startRotation}deg`);
+    wheel.style.setProperty('--spin-end', `${rotation}deg`);
+    wheel.classList.add('spinning');
+  });
+
+  wheel.addEventListener('animationend', (event) => {
+    if (event.target !== wheel || event.animationName !== 'wheel-spin' || !isSpinning) return;
+
+    if (!selectedPrize) {
+      throw new Error('The roulette stopped on an unknown prize.');
+    }
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+    dialogPrize.textContent = selectedPrize.name;
+    spinStatus.textContent = 'Votre résultat est affiché.';
+    resultDialog.showModal();
+    spinButton.disabled = false;
+    spinButtonLabel.textContent = '🎡 REJOUER';
+    spinIndicator.classList.add('hidden');
+    wheel.classList.remove('spinning');
+    isSpinning = false;
+    selectedPrize = undefined;
+  });
+</script>
