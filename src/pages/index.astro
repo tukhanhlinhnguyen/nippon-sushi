@@ -355,55 +355,6 @@ const plateaux = [
     </div>
   </section>
 
-  <!-- SECTION : LES PLATEAUX -->
-  <section id="plateaux" class="py-24 px-2 bg-[#fafafa] border-t border-stone-100 text-stone-900">
-    <div class="max-w-7xl mx-auto">
-      <div class="mb-4 grid grid-cols-2 aspect-[16/7] overflow-hidden rounded-lg bg-stone-100">
-        <Image
-          src={pla1Image}
-          alt={"Plateaux Mix"}
-          loading="lazy"
-          class="w-full h-full object-cover"
-        />
-        <Image
-          src={pla2Image}
-          alt={"Plateaux Mix"}
-          loading="lazy"
-          class="w-full h-full object-cover"
-        />
-      </div>
-      <div class="text-center mb-16">
-        <h2 class="font-serif text-3xl md:text-4xl font-normal tracking-wide text-stone-900 mb-2">Nos Plateaux Mix</h2>
-        <p class="text-xs uppercase tracking-widest text-stone-400">Sélections et assortiments du chef</p>
-      </div>
-      
-      
-	  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-		{plateaux.map((plateau) => {
-		  return (
-			<div class="bg-[#1F2030] p-6 rounded-lg border border-slate-800 flex flex-col justify-between">
-			  <div>
-				<div class="flex justify-between items-start mb-2">
-				  <h3 class="text-lg font-bold text-white">
-					{plateau.name}
-				  </h3>
-	  
-				  <span class="bg-[#cf2929] text-white text-xs px-2 py-1 font-bold rounded uppercase">
-					{plateau.code}
-				  </span>
-				</div>
-	  
-				<p class="text-slate-400 text-sm italic">
-				  {plateau.desc}
-				</p>
-			  </div>
-			</div>
-		  );
-		})}
-	  </div>
-	</div>
-  </section>
-
   <!-- SECTION : LES COCKTAILS -->
   <section id="cocktail" class="px-6 bg-[#fafafa] border border-stone-100 text-stone-900">
     <div class="max-w-7xl mx-auto">
@@ -415,15 +366,18 @@ const plateaux = [
         {cocktailPhotos.map((photo, index) => (
           <div
             class:list={[
-              "mb-3 md:mb-4 break-inside-avoid overflow-hidden",
+              "mb-3 md:mb-4 break-inside-avoid overflow-hidden rounded-xl border border-stone-300",
               cocktailLayouts[index]
             ]}
           >
             <Image
               src={photo}
               alt="Cocktail"
+              width={800}
+              quality={75}
+              format="webp"
               loading="lazy"
-              class="w-full h-auto object-cover transition-transform duration-500 hover:scale-105 rounded-xl"
+              class="block h-full w-full object-cover transition-transform duration-500 hover:scale-105"
             />
           </div>
         ))}
