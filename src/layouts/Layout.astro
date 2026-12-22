@@ -88,6 +88,28 @@ const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
         </ul>
       </div>
     </nav>
+
+    <dialog
+      id="holiday-announcement"
+      aria-labelledby="holiday-announcement-title"
+      class="fixed inset-0 m-auto w-[calc(100%-1rem)] max-w-xl rounded-2xl border border-[#cf2929] bg-[#1F2030] p-10 text-center text-white shadow-2xl md:p-12"
+    >
+      <h2 id="holiday-announcement-title" class="font-serif text-4xl leading-tight md:text-5xl">
+        Nippon Sushi reste ouvert les 24 et 25 décembre ! 🎄
+      </h2>
+      <p class="mt-4 text-md text-slate-400">
+        Pas envie de cuisiner pour Noël ? On s'occupe de vous !
+        <br />
+        On vous attend nombreux pour partager un moment gourmand 🥢✨
+        <br />
+        À très vite chez Nippon Sushi ! ❤️
+      </p>
+      <form method="dialog" class="mt-6">
+        <button class="bg-[#cf2929] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700">
+          Fermer
+        </button>
+      </form>
+    </dialog>
     
     <!-- PAGE CONTENT INJECTED HERE -->
     <main>
@@ -284,9 +306,17 @@ const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
 
 <style is:global>
   h1, h2, h3, h4, h5, h6 { font-family: 'EB Garamond', serif; }
+  #holiday-announcement::backdrop { background: rgb(0 0 0 / 0.6); }
 </style>
 
 <script>
+  const holidayAnnouncement = document.querySelector<HTMLDialogElement>("#holiday-announcement");
+  const holidayAnnouncementExpiry = Date.parse("2026-12-26T00:00:00+01:00");
+
+  if (holidayAnnouncement && Date.now() < holidayAnnouncementExpiry) {
+    holidayAnnouncement.showModal();
+  }
+
   const button = document.querySelector("#mobile-menu-button");
   const menu = document.querySelector("#mobile-menu");
 
