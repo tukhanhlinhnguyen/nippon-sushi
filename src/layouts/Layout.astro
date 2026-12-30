@@ -95,14 +95,12 @@ const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
       class="fixed inset-0 m-auto w-[calc(100%-1rem)] max-w-xl rounded-2xl border border-[#cf2929] bg-[#1F2030] p-10 text-center text-white shadow-2xl md:p-12"
     >
       <h2 id="holiday-announcement-title" class="font-serif text-4xl leading-tight md:text-5xl">
-        Nippon Sushi reste ouvert les 24 et 25 décembre ! 🎄
+        Pour terminer l’année en beauté, retrouvez-nous le 31 décembre !
       </h2>
-      <p class="mt-4 text-md text-slate-400">
-        Pas envie de cuisiner pour Noël ? On s'occupe de vous !
+      <p class="mt-4 text-md leading-relaxed text-slate-300">
+        ✨ <strong class="text-white">Sur place :</strong> Formule à volonté à 35€, avec 1 cocktail et 1 verre de champagne inclus.
         <br />
-        On vous attend nombreux pour partager un moment gourmand 🥢✨
-        <br />
-        À très vite chez Nippon Sushi ! ❤️
+        🍱 <strong class="text-white">À emporter :</strong> Nos plateaux de sushi pour partager un délicieux moment en famille ou entre amis.
       </p>
       <form method="dialog" class="mt-6">
         <button class="bg-[#cf2929] px-6 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-red-700">
@@ -231,7 +229,7 @@ const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
                 </p>
     
                 <p class="text-slate-400 text-sm mt-1">
-                  18:30 — 23:30
+                  19:00 — 23:30
                 </p>
               </div>
     
@@ -311,10 +309,17 @@ const googleReviewURL = "https://g.page/r/CVWkAGOLdizEEAE/review"
 
 <script>
   const holidayAnnouncement = document.querySelector<HTMLDialogElement>("#holiday-announcement");
-  const holidayAnnouncementExpiry = Date.parse("2026-12-26T00:00:00+01:00");
+  const holidayAnnouncementExpiry = Date.parse("2027-01-01T00:00:00+01:00");
+  const timeUntilHolidayAnnouncementExpiry = holidayAnnouncementExpiry - Date.now();
 
-  if (holidayAnnouncement && Date.now() < holidayAnnouncementExpiry) {
+  if (holidayAnnouncement && timeUntilHolidayAnnouncementExpiry > 0) {
     holidayAnnouncement.showModal();
+
+    window.setTimeout(() => {
+      if (holidayAnnouncement.open) {
+        holidayAnnouncement.close();
+      }
+    }, timeUntilHolidayAnnouncementExpiry);
   }
 
   const button = document.querySelector("#mobile-menu-button");

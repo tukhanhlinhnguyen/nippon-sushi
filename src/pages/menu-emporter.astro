@@ -18,14 +18,14 @@ const plateaux = [
 ];
 
 const formulesClassiques = [
-  { name: "Formule 1", items: "40 pièces", price: "42,90€", desc: "PY (6 pièces) + PF (8 pièces) + PS5 (26 pièces) + 2 canettes 33cl au choix" },
-  { name: "Formule 2", items: "66 pièces", price: "49,90€", desc: "2 x PS5 (52 pièces) + PY (16 pièces) + Sushi saumon (8 pièces) + 2 canettes 33cl au choix" }
+  { name: "Formule 1", items: "40 pièces au total", price: "42,90€", desc: "PY (6 pièces) + PF (8 pièces) + PS5 (26 pièces) + 2 canettes 33cl au choix" },
+  { name: "Formule 2", items: "66 pièces au total", price: "49,90€", desc: "2 x PS5 (52 pièces) + PY (16 pièces) + Sushi saumon (8 pièces) + 2 canettes 33cl au choix" }
 ];
 
 const formulesAcheteOffert = [
-  { name: "RN Royal Nippon", items: "100 pièces", price: "59,90€", desc: "2x PS5 (52 pièces) + PS4 (20 pièces) + 2x PY (12 pièces) + 2x PF (16 pièces)" },
-  { name: "RS Royal Sushis", items: "104 pièces", price: "54,90€", desc: "2x PS2 (48 pièces) + 2x PS5 (52 pièces) + Sushi saumon (8 pièces)" },
-  { name: "PN Plateau Nippon", items: "60 pièces", price: "39,90€", desc: "2x PS5 (52 pièces) + Sushi saumon (8 pièces)" }
+  { name: "RN Royal Nippon", items: "100 pièces au total", price: "59,90€", desc: "2x PS5 (52 pièces) + PS4 (20 pièces) + 2x PY (12 pièces) + 2x PF (16 pièces)" },
+  { name: "RS Royal Sushis", items: "108 pièces au total", price: "54,90€", desc: "2x PS2 (48 pièces) + 2x PS5 (52 pièces) + Sushi saumon (8 pièces)" },
+  { name: "PN Plateau Nippon", items: "60 pièces au total", price: "39,90€", desc: "2x PS5 (52 pièces) + Sushi saumon (8 pièces)" }
 ];
 
 // --- DATA: A LA CARTE ---
@@ -113,13 +113,6 @@ const rolls = [
     ]
   },
   {
-    category: "Dragon (6 pièces)",
-    items: [
-      { name: "AS1 Avocat saumon", price: "11,90€" },
-      { name: "AS2 Avocat tempura saumon", price: "11,90€" }
-    ]
-  },
-  {
     category: "California (6 pièces)",
     items: [
       { name: "C1 Concombre cheese", price: "4,20€" },
@@ -135,6 +128,22 @@ const rolls = [
       { name: "C11 Surimi avocat masago", price: "7,80€" }
     ]
   }
+];
+
+const dragons = [
+  { code: "D1", name: "Crispy Crab", price: "13,50 €", inside: "Surimi, avocat, concombre", outside: "Croustillant, sauce spicy mayo, sauce eel, ciboulette" },
+  { code: "D2", name: "Crispy Tempura", price: "13,50 €", inside: "Tempura crevette, surimi", outside: "Croustillant, sauce spicy mayo, sauce eel, ciboulette" },
+  { code: "D3", name: "Green Dragon", price: "14,50 €", inside: "Tempura crevette, surimi", outside: "Avocat, spicy mayo, tobiko orange" },
+  { code: "D4", name: "Hot n’ Cold", price: "15,50 €", inside: "Saumon, avocat, concombre", outside: "Saumon mi-cuit, sauce spicy mayo, shichimi" },
+  { code: "D5", name: "Salmon Lover", price: "15,50 €", inside: "Saumon, avocat, concombre", outside: "Saumon, philadelphia" },
+  { code: "D6", name: "Mango Roll", price: "14,50 €", inside: "Tempura crevette, surimi", outside: "Mangue, sauce mango, shichimi" },
+  { code: "D7", name: "Crazy Salmon", price: "14,50 €", inside: "Saumon épicé", outside: "Saumon, oignon frit, ciboulette, spicy mayo" },
+  { code: "D8", name: "Tartare Salmon Roll", price: "14,50 €", inside: "Tartare saumon, philadelphia, avocat", outside: "Saumon, oignon frit, ciboulette" },
+  { code: "D9", name: "Tiger Roll", price: "14,50 €", inside: "Saumon, avocat, concombre", outside: "Crevette, avocat, spicy mayo, shichimi, sauce kimchi" },
+  { code: "D10", name: "White Tiger", price: "14,50 €", inside: "Tempura crevette, surimi", outside: "Crevette, mangue, sauce mango, shichimi, ciboulette" },
+  { code: "D11", name: "Végé Roll", price: "13,50 €", inside: "Avocat, concombre, iceberg", outside: "Wakame, sésames, sauce miso" },
+  { code: "D12", name: "Chicken Roll", price: "13,50 €", inside: "Poulet, oignon frit, mayonnaise", outside: "Panko, oignon frit, sauce eel, mayonnaise" },
+  { code: "D13", name: "Mango Madness", price: "14,50 €", inside: "Saumon, avocat, mangue", outside: "Philadelphia, sauce mango" }
 ];
 ---
 
@@ -261,7 +270,7 @@ const rolls = [
   <!-- ROLLS (Maki, California, Snow, Dragon) -->
   <section class="py-20 px-6 bg-[#151623]">
     <div class="max-w-7xl mx-auto">
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-16">
         {rolls.map((category) => (
           <div class="bg-[#1F2030] p-6 rounded-lg border border-slate-800">
             <h4 class="text-2xl text-white mb-6 border-b border-slate-800 pb-2 font-bold">{category.category}</h4>
@@ -275,6 +284,43 @@ const rolls = [
             </ul>
           </div>
         ))}
+      </div>
+
+      <!-- DRAGON -->
+      <div class="mb-16">
+        <div class="text-center mb-8">
+          <h3 class="text-4xl font-bold text-[#cf2929] mb-3">DRAGON — 10 pièces</h3>
+          <p class="text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            Tous nos dragons sont accompagnés d’une sauce ponzu maison (à base d’agrumes japonais) + salade de choux.
+          </p>
+          <p class="text-white font-bold mt-3">+2 € avec soupe miso</p>
+        </div>
+
+        <div class="bg-[#cf2929]/10 p-6 rounded-lg border border-[#cf2929] max-w-2xl mx-auto mb-8 text-center">
+          <h4 class="text-2xl font-bold text-white mb-3">MENU DU CHEF</h4>
+          <p class="text-slate-300 leading-relaxed">
+            2 dragons au choix du <span class="text-white font-bold">D1 au D5</span>
+          </p>
+          <p class="text-slate-300 mt-2">+ salade de choux + soupe miso</p>
+          <p class="text-[#cf2929] text-3xl font-bold mt-4">28,00 €</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {dragons.map((dragon) => (
+            <div class="bg-[#1F2030] p-5 rounded-lg border border-slate-800">
+              <div class="flex justify-between gap-4 mb-4 border-b border-slate-800 pb-3">
+                <h4 class="text-lg font-bold text-white">
+                  <span class="text-[#cf2929]">{dragon.code}</span> {dragon.name}
+                </h4>
+                <span class="text-[#cf2929] font-bold whitespace-nowrap">{dragon.price}</span>
+              </div>
+              <div class="text-sm leading-relaxed space-y-2">
+                <p class="text-slate-400"><span class="text-white font-semibold">Int :</span> {dragon.inside}</p>
+                <p class="text-slate-400"><span class="text-white font-semibold">Ext :</span> {dragon.outside}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
       
       <!-- BOISSONS -->
