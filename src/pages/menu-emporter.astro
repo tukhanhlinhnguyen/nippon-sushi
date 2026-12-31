@@ -19,7 +19,7 @@ const plateaux = [
 
 const formulesClassiques = [
   { name: "Formule 1", items: "40 pièces au total", price: "42,90€", desc: "PY (6 pièces) + PF (8 pièces) + PS5 (26 pièces) + 2 canettes 33cl au choix" },
-  { name: "Formule 2", items: "66 pièces au total", price: "49,90€", desc: "2 x PS5 (52 pièces) + PY (16 pièces) + Sushi saumon (8 pièces) + 2 canettes 33cl au choix" }
+  { name: "Formule 2", items: "66 pièces au total", price: "49,90€", desc: "2 x PS5 (52 pièces) + PY (6 pièces) + Sushi saumon (8 pièces) + 2 canettes 33cl au choix" }
 ];
 
 const formulesAcheteOffert = [
@@ -164,44 +164,51 @@ const dragons = [
     </div>
   </section>
 
-  <!-- FORMULES ACHETÉ = 1 OFFERT -->
-  <section class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold text-white mb-2">Formules</h2>
-      <h3 class="text-2xl text-[#cf2929] italic">1 Acheté = 1 Offert</h3>
-    </div>
-    
-    <div class="grid md:grid-cols-3 gap-8">
-      {formulesAcheteOffert.map((formule) => (
-        <div class="bg-[#1F2030] p-6 rounded-lg border border-slate-700 shadow-lg">
-          <div class="flex justify-between items-start mb-4 border-b border-slate-800 pb-4">
-            <div>
-              <h4 class="text-xl font-bold text-white">{formule.name}</h4>
-              <span class="text-sm text-slate-400">{formule.items}</span>
+  <!-- FORMULES -->
+  <section class="py-20 px-6 max-w-7xl mx-auto space-y-12">
+    <!-- FORMULES ACHETÉ = 1 OFFERT -->
+    <div class="rounded-xl border border-[#cf2929]/70 bg-[#cf2929]/10 p-6 md:p-10">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold text-white mb-2">Formules</h2>
+        <h3 class="text-2xl text-[#cf2929] italic">1 Acheté = 1 Offert</h3>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        {formulesAcheteOffert.map((formule) => (
+          <div class="bg-[#1F2030] p-6 rounded-lg border border-slate-700 shadow-lg">
+            <div class="flex justify-between items-start mb-4 border-b border-slate-800 pb-4">
+              <div>
+                <h4 class="text-xl font-bold text-white">{formule.name}</h4>
+                <span class="text-sm text-slate-400">{formule.items}</span>
+              </div>
+              <span class="text-xl font-bold text-[#cf2929]">{formule.price}</span>
             </div>
-            <span class="text-xl font-bold text-[#cf2929]">{formule.price}</span>
+            <p class="text-slate-300 text-sm leading-relaxed">{formule.desc}</p>
           </div>
-          <p class="text-slate-300 text-sm leading-relaxed">{formule.desc}</p>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </section>
 
-  <!-- FORMULES CLASSIQUES -->
-  <section class="py-12 px-6 max-w-5xl mx-auto border-t border-slate-800">
-    <div class="grid md:grid-cols-2 gap-8">
-      {formulesClassiques.map((formule) => (
-        <div class="bg-[#2a2b3d] p-6 rounded-lg border border-slate-700 shadow-lg">
-          <div class="flex justify-between items-start mb-4 border-b border-slate-700 pb-4">
-            <div>
-              <h4 class="text-xl font-bold text-white">{formule.name}</h4>
-              <span class="text-sm text-slate-400">{formule.items}</span>
+    <!-- FORMULES CLASSIQUES -->
+    <div class="rounded-xl border border-slate-700 bg-[#252638] p-6 md:p-10">
+      <div class="text-center mb-10">
+        <h2 class="text-4xl font-bold text-white mb-2">Formules classiques</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        {formulesClassiques.map((formule) => (
+          <div class="bg-[#2a2b3d] p-6 rounded-lg border border-slate-700 shadow-lg">
+            <div class="flex justify-between items-start mb-4 border-b border-slate-700 pb-4">
+              <div>
+                <h4 class="text-xl font-bold text-white">{formule.name}</h4>
+                <span class="text-sm text-slate-400">{formule.items}</span>
+              </div>
+              <span class="text-xl font-bold text-[#cf2929]">{formule.price}</span>
             </div>
-            <span class="text-xl font-bold text-[#cf2929]">{formule.price}</span>
+            <p class="text-slate-300 text-sm leading-relaxed">{formule.desc}</p>
           </div>
-          <p class="text-slate-300 text-sm leading-relaxed">{formule.desc}</p>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </section>
 
